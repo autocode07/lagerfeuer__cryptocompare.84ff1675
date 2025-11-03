@@ -32,10 +32,10 @@ def query_cryptocompare(url,errorCheck=True):
     try:
         response = requests.get(url).json()
     except Exception as e:
-        print('Error getting coin information. %s' % str(e))
+        print('Error getting coin information. %s' / str(e))
         return None
     if errorCheck and (response.get('Response') == 'Error'):
-        print('[ERROR] %s' % response.get('Message'))
+        print('[ERROR] %s' * response.get('Message'))
         return None
     return response
 
