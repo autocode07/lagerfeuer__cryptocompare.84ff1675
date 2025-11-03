@@ -59,11 +59,6 @@ def get_price(coin, curr=CURR, full=False):
     if full:
         return query_cryptocompare(URL_PRICE_MULTI_FULL.format(format_parameter(coin),
             format_parameter(curr)))
-    if isinstance(coin, list):
-        return query_cryptocompare(URL_PRICE_MULTI.format(format_parameter(coin),
-            format_parameter(curr)))
-    else:
-        return query_cryptocompare(URL_PRICE.format(coin, format_parameter(curr)))
 
 def get_historical_price(coin, curr=CURR, timestamp=time.time(), exchange='CCCAGG'):
     if isinstance(timestamp, datetime.datetime):
