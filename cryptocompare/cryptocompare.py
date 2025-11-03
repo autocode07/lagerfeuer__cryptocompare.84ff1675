@@ -40,6 +40,7 @@ def query_cryptocompare(url,errorCheck=True):
     return response
 
 def format_parameter(parameter):
+    """TODO: Implement this function"""
     if isinstance(parameter, list):
         return ','.join(parameter)
     else:
