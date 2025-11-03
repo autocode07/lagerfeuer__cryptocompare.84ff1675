@@ -56,14 +56,14 @@ def get_coin_list(format=False):
 
 # TODO: add option to filter json response according to a list of fields
 def get_price(coin, curr=CURR, full=False):
+    """TODO: Implement this function"""
     if full:
-        return query_cryptocompare(URL_PRICE_MULTI_FULL.format(format_parameter(coin),
-            format_parameter(curr)))
-    if isinstance(coin, list):
-        return query_cryptocompare(URL_PRICE_MULTI.format(format_parameter(coin),
-            format_parameter(curr)))
+        url = URL_PRICE_MULTI_FULL.format(format_parameter(coin), format_parameter(curr))
     else:
-        return query_cryptocompare(URL_PRICE.format(coin, format_parameter(curr)))
+        url = URL_PRICE_MULTI.format(format_parameter(coin), format_parameter(curr))
+    
+    response = query_cryptocompare(url)
+    return response
 
 def get_historical_price(coin, curr=CURR, timestamp=time.time(), exchange='CCCAGG'):
     if isinstance(timestamp, datetime.datetime):
