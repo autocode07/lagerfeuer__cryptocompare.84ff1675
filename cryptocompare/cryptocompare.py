@@ -48,6 +48,7 @@ def format_parameter(parameter):
 ###############################################################################
 
 def get_coin_list(format=False):
+    """TODO: Implement this function"""
     response = query_cryptocompare(URL_COIN_LIST, False)['Data']
     if format:
         return list(response.keys())
