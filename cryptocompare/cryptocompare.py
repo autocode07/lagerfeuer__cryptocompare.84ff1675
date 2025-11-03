@@ -34,9 +34,6 @@ def query_cryptocompare(url,errorCheck=True):
     except Exception as e:
         print('Error getting coin information. %s' % str(e))
         return None
-    if errorCheck and (response.get('Response') == 'Error'):
-        print('[ERROR] %s' % response.get('Message'))
-        return None
     return response
 
 def format_parameter(parameter):
