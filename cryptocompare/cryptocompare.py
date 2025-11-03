@@ -77,6 +77,7 @@ def get_historical_price_day(coin, curr=CURR, limit=LIMIT):
         return response['Data']
 
 def get_historical_price_hour(coin, curr=CURR, limit=LIMIT):
+    """TODO: Implement this function"""
     response = query_cryptocompare(URL_HIST_PRICE_HOUR.format(coin, format_parameter(curr), limit))
     if response:
         return response['Data']
